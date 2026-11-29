@@ -33,10 +33,10 @@ Foi desenvolvido durante a trilha Full Stack da DevQuest, com o objetivo de prat
 
 ## 🛠️ Tecnologias
 
-**Back-end:** Node.js, Express, TypeScript
-**Banco de dados:** PostgreSQL, Prisma ORM
-**Documentação:** Swagger (swagger-ui-express)
-**Outros:** Docker, Docker Compose, dotenv
+- **Back-end:** Node.js, Express, TypeScript
+- **Banco de dados:** PostgreSQL, Prisma ORM
+- **Documentação:** Swagger (swagger-ui-express)
+- **Outros:** Docker, Docker Compose, dotenv
 
 ## 📡 Endpoints
 
@@ -140,4 +140,5 @@ npm start
 ## 📬 Contato
 
 **Alan Augusto Melo Borges**
+
 [LinkedIn](https://linkedin.com/in/alanborgesdev) • [GitHub](https://github.com/alanborgesdev) • [Portfólio](https://alanborgesdev.com.br) • alanborgesdev0@gmail.com

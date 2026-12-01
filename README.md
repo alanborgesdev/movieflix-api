@@ -14,6 +14,9 @@
   <img src="docs/swagger.png" alt="Documentação Swagger da MovieFlix API" width="800">
 </p>
 
+
+> **Status:** em desenvolvimento. Os próximos passos estão no fim deste README.
+
 ## 📖 Sobre
 
 Back-end de um catálogo de filmes: permite cadastrar, listar, atualizar e remover filmes e gêneros, filtrar filmes por gênero e consultar estatísticas básicas do catálogo.
@@ -127,7 +130,7 @@ npm run build
 npm start
 ```
 
-> **Importante:** a API ainda não possui endpoint para idiomas. Para cadastrar filmes com `POST /movies`, é preciso ter ao menos um gênero (`POST /genres`) e um idioma já existente no banco.
+> **Importante:** a API ainda não possui endpoint para idiomas. Para cadastrar filmes com `POST /movies`, é preciso ter ao menos um gênero (`POST /genres`) e um idioma já existente no banco. Para criar um idioma, rode `npx prisma studio`, abra o modelo de idiomas e adicione um registro. O `id` dele é o `language_id` usado no exemplo acima.
 
 ## 🗺️ Próximos passos
 

@@ -234,10 +234,15 @@ app.delete('/genres/:id', async (req, res) => {
     res.status(200).send();
 });
 
-app.get('/movies', async (_, res) => {
+app.get('/movies', async (req, res) => {
+    const sort = req.query.sort ?? 'title';
+    const allowedSorts = ['title', 'release_date', 'oscar_count', 'duration'];
+    if (typeof sort !== 'string' || !allowedSorts.includes(sort)) {
+        return res.status(400).send({ message: 'Ordenação inválida' });
+    }
     try {
         const movies = await prisma.movie.findMany({
-            orderBy: { title: 'asc' },
+            orderBy: { [sort]: 'asc' },
             include: {
                 genres: true,
                 languages: true,

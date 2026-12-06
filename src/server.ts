@@ -236,12 +236,39 @@ app.delete('/genres/:id', async (req, res) => {
 
 app.get('/movies', async (req, res) => {
     const sort = req.query.sort ?? 'title';
+    const { language } = req.query;
+
+    if (
+        language !== undefined &&
+        (typeof language !== 'string' || language.trim() === '')
+    ) {
+        return res.status(400).send({ message: 'Língua inválida' });
+    }
     const allowedSorts = ['title', 'release_date', 'oscar_count', 'duration'];
     if (typeof sort !== 'string' || !allowedSorts.includes(sort)) {
         return res.status(400).send({ message: 'Ordenação inválida' });
     }
     try {
+        if (language !== undefined) {
+            const languageExists = await prisma.language.findFirst({
+                where: { name: { equals: language, mode: 'insensitive' } },
+            });
+
+            if (!languageExists) {
+                return res
+                    .status(404)
+                    .send({ message: 'Língua não encontrada' });
+            }
+        }
+
         const movies = await prisma.movie.findMany({
+            where: language
+                ? {
+                      languages: {
+                          name: { equals: language, mode: 'insensitive' },
+                      },
+                  }
+                : {},
             orderBy: { [sort]: 'asc' },
             include: {
                 genres: true,

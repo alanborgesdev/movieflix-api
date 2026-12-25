@@ -150,24 +150,62 @@
                     },
                     "title": {
                         "type": "string",
+                        "nullable": true,
                         "description": "Título do filme"
-                    },
-                    "genre": {
-                        "type": "string",
-                        "description": "Gênero do filme"
-                    },
-                    "language": {
-                        "type": "string",
-                        "description": "Idioma do filme"
-                    },
-                    "oscar_count": {
-                        "type": "integer",
-                        "description": "Quantidade de Oscars ganhos pelo filme"
                     },
                     "release_date": {
                         "type": "string",
-                        "format": "date",
+                        "format": "date-time",
+                        "nullable": true,
                         "description": "Data de lançamento do filme"
+                    },
+                    "genre_id": {
+                        "type": "integer",
+                        "nullable": true,
+                        "description": "ID do gênero do filme"
+                    },
+                    "language_id": {
+                        "type": "integer",
+                        "nullable": true,
+                        "description": "ID da língua do filme"
+                    },
+                    "oscar_count": {
+                        "type": "integer",
+                        "nullable": true,
+                        "description": "Quantidade de Oscars ganhos pelo filme"
+                    },
+                    "duration": {
+                        "type": "integer",
+                        "nullable": true,
+                        "description": "Duração do filme em minutos"
+                    },
+                    "genres": {
+                        "type": "object",
+                        "nullable": true,
+                        "description": "Gênero do filme",
+                        "properties": {
+                            "id": {
+                                "type": "integer"
+                            },
+                            "name": {
+                                "type": "string",
+                                "nullable": true
+                            }
+                        }
+                    },
+                    "languages": {
+                        "type": "object",
+                        "nullable": true,
+                        "description": "Idioma do filme",
+                        "properties": {
+                            "id": {
+                                "type": "integer"
+                            },
+                            "name": {
+                                "type": "string",
+                                "nullable": true
+                            }
+                        }
                     }
                 }
             },

@@ -12,13 +12,27 @@
                 "summary": "Obter todos os filmes",
                 "responses": {
                     "200": {
-                        "description": "Retorna uma lista de filmes",
+                        "description": "Retorna os filmes, o total e a duração média",
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "type": "array",
-                                    "items": {
-                                        "$ref": "#/components/schemas/Movie"
+                                    "type": "object",
+                                    "properties": {
+                                        "movies": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Movie"
+                                            }
+                                        },
+                                        "totalMovies": {
+                                            "type": "integer",
+                                            "description": "Quantidade de filmes retornados"
+                                        },
+                                        "averageDuration": {
+                                            "type": "number",
+                                            "nullable": true,
+                                            "description": "Duração média dos filmes com duração cadastrada"
+                                        }
                                     }
                                 }
                             }

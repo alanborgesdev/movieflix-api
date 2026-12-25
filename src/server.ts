@@ -4,11 +4,20 @@ import { PrismaClient } from './generated/prisma/client.js';
 import swaggerUI from 'swagger-ui-express';
 import swaggerDocument from '../swagger.json' with { type: 'json' };
 
-const port = 3000;
+const port = process.env.PORT || 3000;
 const app = express();
 const prisma = new PrismaClient();
 
 app.use(express.json());
+app.use((req, res, next) => {
+    if (process.env.READ_ONLY === 'true' && req.method !== 'GET') {
+        return res
+            .status(403)
+            .send({ message: 'Demonstração somente leitura' });
+    }
+    next();
+});
+
 app.use('/docs', swaggerUI.serve, swaggerUI.setup(swaggerDocument));
 
 app.post('/movies', async (req, res) => {

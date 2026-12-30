@@ -14,7 +14,6 @@
   <img src="docs/swagger.png" alt="Documentação Swagger da MovieFlix API" width="800">
 </p>
 
-
 > **Status:** em desenvolvimento. Os próximos passos estão no fim deste README.
 
 ## 📖 Sobre
@@ -90,8 +89,6 @@ Foi desenvolvido durante a trilha Full Stack da DevQuest, com o objetivo de prat
 
 **Pré-requisitos:** Node.js 20+, Git e Docker
 
-<!-- CONFERIR antes de publicar: usuário, senha e nome do banco definidos no docker-compose.yml (para o DATABASE_URL), portas do PostgreSQL e do pgAdmin, e se a API também sobe via Docker. Teste tudo clonando o repositório em uma pasta nova. -->
-
 ```bash
 # Clone o repositório
 git clone https://github.com/alanborgesdev/movieflix-api.git
@@ -107,7 +104,7 @@ docker compose up -d
 Crie um arquivo `.env` na raiz com a URL de conexão do banco:
 
 ```env
-DATABASE_URL="postgresql://USUARIO:SENHA@localhost:5432/NOME_DO_BANCO"
+DATABASE_URL="postgresql://user:password@localhost:5432/movieflix-db"
 ```
 
 ```bash
